@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>🤖 Chatbot IA</h2>
+
+<form method="POST">
+    <input name="pregunta" class="form-control mb-2" placeholder="Pregunta...">
+    <button class="btn btn-primary">Enviar</button>
+</form>
+
+{% if respuesta %}
+<div class="alert alert-info mt-3">
+    {{ respuesta }}
+</div>
+{% endif %}
+
+{% endblock %}

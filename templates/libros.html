@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>📚 Gestión de Libros</h2>
+
+<form method="POST" action="/crear" class="mb-3">
+    <input name="titulo" class="form-control mb-2" placeholder="Título">
+    <input name="categoria" class="form-control mb-2" placeholder="Categoría">
+    <button class="btn btn-success">Agregar</button>
+</form>
+
+<table class="table table-striped">
+<tr>
+    <th>Título</th>
+    <th>Categoría</th>
+    <th>Acción</th>
+</tr>
+
+{% for l in libros %}
+<tr>
+    <td>{{ l.titulo }}</td>
+    <td>{{ l.categoria }}</td>
+    <td>
+        <a href="/eliminar/{{ l.id }}" class="btn btn-danger">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
